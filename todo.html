@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background: linear-gradient(to right, #1b4878c0, #48dbfb);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        h1{
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        input{
+            padding: 10px;
+            width: 220px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .add-btn{
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .add-btn:hover{
+            background-color: #ededb9;
+        }
+
+        #listcont{
+            width: 350px;
+            min-height: 300px;
+            background-color: rgba(228, 237, 248, 0.8);
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            list-style: none;
+        }
+
+        #listcont h2{
+            text-align: center;
+            margin-bottom: 15px;
+            color: #1b4878;
+        }
+
+        li{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        li:hover{
+            background-color: #ededb9;
+        }
+
+        .delete-btn{
+            background-color: crimson;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover{
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>TO-DO LIST</h1>
+
+    <div>
+        <input id="task" type="text" placeholder="Enter task name">
+        <button class="add-btn" onclick="add()">ADD</button>
+    </div>
+
+    <div id="listcont">
+        <h2>Tasks</h2>
+
+        <li>
+            Study
+            <button class="delete-btn" onclick="del(event)">
+                DELETE
+            </button>
+        </li>
+    </div>
+
+    <script>
+
+        var container = document.getElementById("listcont");
+        var taskInput = document.getElementById("task");
+
+        function add(){
+
+            if(taskInput.value.trim() === ""){
+                alert("Please enter a task!");
+                return;
+            }
+
+            var li = document.createElement("li");
+
+            li.innerHTML =
+                taskInput.value +
+                "<button class='delete-btn' onclick='del(event)'>DELETE</button>";
+
+            container.append(li);
+
+            taskInput.value = "";
+        }
+
+        function del(event){
+            event.target.parentElement.remove();
+        }
+
+    </script>
+
+</body>
+</html>
